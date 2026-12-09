@@ -1,0 +1,19 @@
+version: 2
+
+updates:
+  # Third-party actions run with access to the repository; a stale one is a
+  # supply-chain risk, not just an out-of-date pin.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+    ignore:
+      # The harness is bumped by the maintainers, release by release.
+      - dependency-name: 'Pollora/harness*'
+    commit-message:
+      prefix: 'chore(ci)'
+    groups:
+      actions:
+        patterns: ['*']
