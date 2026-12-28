@@ -189,7 +189,7 @@ class DateQueryBuilder extends SubQuery
                 throw new QueryException('Invalid key '.$key.' element supplied.');
             }
 
-            $this->$key = (int) $part;
+            $this->{$key} = (int) $part;
         }
     }
 
